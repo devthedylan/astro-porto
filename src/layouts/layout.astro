@@ -5,6 +5,7 @@ import '@/styles/typography.css'
 import Footer from '@/components/footer.astro'
 import Head from '@/components/head.astro'
 import Header from '@/components/header.astro'
+import CustomCursor from '@/components/custom-cursor.astro'
 import { SITE } from '@/consts'
 import { cn } from '@/lib/utils'
 
@@ -35,6 +36,7 @@ const { class: className } = Astro.props
       class={cn('w-full mx-auto flex grow flex-col gap-y-6 px-4', className)}
     >
       <slot />
+      <CustomCursor transition:persist />
     </main>
     <Footer />
   </body>

@@ -1,85 +1,115 @@
 ---
-import BlogCard from '@/components/blog-card.astro'
-import Link from '@/components/link.astro'
 import PageHead from '@/components/page-head.astro'
-import { buttonVariants } from '@/components/ui/button'
 import { SITE } from '@/consts'
 import Layout from '@/layouts/layout.astro'
 import { getRecentPosts } from '@/lib/data-utils'
+import FadeInText from '@astroanimate/core/FadeInText'
 
 const blog = await getRecentPosts(SITE.featuredPostCount)
+
+let baseTime = 0.3
 ---
 
 <Layout class="max-w-3xl">
   <PageHead slot="head" title="Home" />
-  <section class="rounded-lg border">
-    <div class="flex flex-col space-y-1.5 p-6">
-      <h3 class="text-3xl leading-none font-medium">er·u·dite</h3>
-      <p class="text-muted-foreground text-sm">
-        /ˈer(y)əˌdīt/ &bull; <span class="font-medium">adjective</span>
-      </p>
-    </div>
-    <div class="p-6 pt-0">
-      <p class="text-muted-foreground mb-2 text-sm">
-        astro-erudite is an opinionated, unstyled static blogging template built
-        with <Link
-          href="https://astro.build"
-          class="text-foreground"
-          external
-          underline>Astro</Link
-        >, <Link
-          href="https://tailwindcss.com"
-          class="text-foreground"
-          external
-          underline>Tailwind</Link
-        >, and <Link
-          href="https://ui.shadcn.com"
-          class="text-foreground"
-          external
-          underline>shadcn/ui</Link
-        >. Extraordinarily loosely based on the <Link
-          href="https://astro-micro.vercel.app/"
-          class="text-foreground"
-          external
-          underline>Astro Micro</Link
-        > theme.
-      </p>
-      <p class="text-muted-foreground text-sm">
-        To use this template, check out the <Link
-          href="https://github.com/jktrn/astro-erudite"
-          class="text-foreground"
-          underline
-          external>GitHub</Link
-        > repository. To learn more about why this template exists, read this blog
-        post: <Link
-          href="/blog/the-state-of-static-blogs"
-          class="text-foreground"
-          underline>The State of Static Blogs in 2024</Link
-        >.
-      </p>
-    </div>
-  </section>
-  <section class="flex flex-col gap-y-4">
-    <h2 class="text-2xl font-medium">Latest posts</h2>
-    <ul class="flex flex-col gap-y-4">
-      {
-        blog.map((post) => (
-          <li>
-            <BlogCard entry={post} />
-          </li>
-        ))
-      }
-    </ul>
-    <div class="flex justify-center">
-      <Link
-        href="/blog"
-        class={buttonVariants({ variant: 'ghost' }) + ' group'}
+
+  <section class="flex min-h-[80vh] items-center justify-center">
+    <h1 class="font-sans text-4xl font-semibold text-white">
+      <FadeInText
+        enhance
+        delay={baseTime * 0}
+        duration={0.8}
+        yOffset={10}
+        class="block"
       >
-        See all posts <span
-          class="ml-1.5 transition-transform group-hover:translate-x-1"
-          >&rarr;</span
+        Dylan here
+        <button
+          type="button"
+          data-highfive
+          aria-label="High five"
+          class="group relative inline-block cursor-pointer touch-manipulation rounded-full bg-transparent p-0 leading-none text-inherit select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/50"
         >
-      </Link>
-    </div>
+          <!-- 1. Idle wiggle (pivots from wrist) -->
+          <span
+            class="animate-wiggle inline-block origin-[85%_110%] group-[.is-highfive]:[animation-play-state:paused] motion-reduce:animate-none"
+          >
+            <!-- 2. Hover tilt (pivots from center so emoji stays inside the ring; resets on click) -->
+            <span
+              class="inline-block transition-transform duration-300 ease-out group-hover:rotate-12 group-[.is-highfive]:rotate-0"
+            >
+              <!-- 3. Click high-five animation (pivots from wrist) -->
+              <span
+                class="group-[.is-highfive]:animate-highfive inline-block origin-[85%_110%] motion-reduce:group-[.is-highfive]:animate-none"
+                aria-hidden="true">👋</span
+              >
+            </span>
+          </span>
+
+          <!-- 4. Expanding ring -->
+          <span
+            class="group-[.is-highfive]:animate-ring pointer-events-none absolute inset-0 rounded-full border border-white/40 opacity-0 motion-reduce:hidden"
+            aria-hidden="true"></span>
+        </button>
+      </FadeInText>
+      <FadeInText
+        enhance
+        delay={baseTime * 1}
+        duration={0.8}
+        yOffset={10}
+        class="block"
+      >
+        I build <span class="font-serif">thoughtful products</span>
+      </FadeInText>
+      <FadeInText
+        enhance
+        delay={baseTime * 2}
+        duration={0.8}
+        yOffset={10}
+        class="mr-[0.28em] inline-block">that are</FadeInText
+      >
+      <FadeInText
+        enhance
+        delay={baseTime * 3}
+        duration={0.8}
+        yOffset={10}
+        class="mr-[0.28em] inline-block font-serif italic">scalable,</FadeInText
+      >
+      <FadeInText
+        enhance
+        delay={baseTime * 4}
+        duration={0.8}
+        yOffset={10}
+        class="mr-[0.28em] inline-block font-serif italic">useful,</FadeInText
+      >
+      <FadeInText
+        enhance
+        delay={baseTime * 5}
+        duration={0.8}
+        yOffset={10}
+        class="mr-[0.28em] inline-block font-serif italic">&</FadeInText
+      >
+      <FadeInText
+        enhance
+        delay={baseTime * 6}
+        duration={0.8}
+        yOffset={10}
+        class="inline-block font-serif italic">intelligent.</FadeInText
+      >
+    </h1>
   </section>
 </Layout>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-highfive]').forEach((el) => {
+    el.addEventListener('click', () => {
+      el.classList.remove('is-highfive')
+      void el.offsetWidth // force reflow so rapid clicks retrigger
+      el.classList.add('is-highfive')
+    })
+    el.addEventListener('animationend', (e) => {
+      if ((e as AnimationEvent).animationName === 'highfive') {
+        el.classList.remove('is-highfive')
+      }
+    })
+  })
+</script>
