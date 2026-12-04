@@ -1,497 +1,71 @@
 ---
-import PageHead from '@/components/page-head.astro'
+import Favicons from '@/components/favicons.astro'
 import { SITE } from '@/consts'
-import Layout from '@/layouts/layout.astro'
-import { getRecentPosts } from '@/lib/data-utils'
-
-const blog = await getRecentPosts(SITE.featuredPostCount)
+import '@/styles/global.css'
 ---
 
-<Layout class="max-w-3xl">
-  <PageHead slot="head" title="Home" />
-
-  <section class="flex min-h-[80vh] items-center justify-center">
-    <h1 class="font-sans text-4xl font-semibold text-white">
-      <span data-hero class="block">
-        Dylan here
-        <button
-          type="button"
-          data-highfive
-          aria-label="High five"
-          class="group relative inline-block cursor-pointer touch-manipulation rounded-full bg-transparent p-0 leading-none text-inherit select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/50"
-        >
-          <!-- 1. Idle wiggle (pivots from wrist) -->
-          <span
-            class="animate-wiggle inline-block origin-[85%_110%] group-[.is-highfive]:[animation-play-state:paused] motion-reduce:animate-none"
-          >
-            <!-- 2. Hover tilt (pivots from center so emoji stays inside the ring; resets on click) -->
-            <span
-              class="inline-block transition-transform duration-300 ease-out group-hover:rotate-12 group-[.is-highfive]:rotate-0"
-            >
-              <!-- 3. Click high-five animation (pivots from wrist) -->
-              <span
-                class="group-[.is-highfive]:animate-highfive inline-block origin-[85%_110%] motion-reduce:group-[.is-highfive]:animate-none"
-                aria-hidden="true">👋</span
-              >
-            </span>
-          </span>
-
-          <!-- 4. Expanding ring -->
-          <span
-            class="group-[.is-highfive]:animate-ring pointer-events-none absolute inset-0 rounded-full border border-white/40 opacity-0 motion-reduce:hidden"
-            aria-hidden="true"></span>
-        </button>
-      </span>
-      <span data-hero class="block">
-        I build <span class="font-serif">thoughtful products</span>
-      </span>
-      <span data-hero class="mr-[0.28em] inline-block">that are</span>
-      <span data-hero class="mr-[0.28em] inline-block font-serif italic"
-        >scalable,</span
+<!doctype html>
+<html class="bg-neutral-950 text-white scheme-dark" lang={SITE.locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#121212" />
+    <meta
+      name="description"
+      content="Something new is on the way. Check back soon."
+    />
+    <title>{SITE.title}</title>
+    <Favicons />
+  </head>
+  <body class="font-sans">
+    <main class="flex min-h-screen flex-col items-center justify-center px-4">
+      <p class="coming-soon-item text-sm text-white/40">{SITE.title}</p>
+      <h1
+        class="coming-soon-item mt-4 text-center text-5xl font-semibold tracking-tight text-white md:text-7xl"
       >
-      <span data-hero class="mr-[0.28em] inline-block font-serif italic"
-        >useful,</span
-      >
-      <span data-hero class="mr-[0.28em] inline-block font-serif italic">&</span
-      >
-      <span data-hero class="inline-block font-serif italic">intelligent.</span>
-    </h1>
-
-    <a
-      href="#journey"
-      class="group absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-3 text-white/35 transition-colors duration-300 hover:text-white/80"
-      aria-label="Scroll to my professional journey"
-    >
-      <span
-        class="relative flex h-10 w-6 justify-center overflow-hidden rounded-full"
-      >
-        <span
-          class="animate-scroll-indicator mt-2 h-2 w-1 rounded-full bg-white/60"
-        ></span>
-      </span>
-    </a>
-  </section>
-
-  <section id="journey" class="relative py-32">
-    <div class="mb-16" data-reveal>
-      <h2 class="text-3xl font-semibold tracking-tight text-white md:text-5xl">
-        the journey so far<span class="text-white/30">.</span>
-      </h2>
-
-      <div class="mt-5 max-w-xl text-base leading-relaxed text-white/50">
-        A few highlights, projects, and lessons along the way.
-      </div>
-    </div>
-
-    <div class="relative">
-      <div class="absolute top-2 bottom-2 left-[7px] w-px bg-white/10"></div>
-
-      <div class="space-y-16">
-        <!-- Education -->
-        <div class="relative pl-6">
-          <div
-            class="absolute top-2 left-[3px] size-[9px] rounded-full border border-white/50 bg-neutral-950"
-          >
-          </div>
-
-          <div class="pl-6">
-            <div data-reveal>
-              <p class="mb-2 text-sm text-white/40">01 / university days</p>
-
-              <h3 class="text-xl font-medium text-white md:text-2xl">
-                Studying AI before it became everyone's favourite topic.
-              </h3>
-
-              <p class="mt-3 max-w-2xl leading-relaxed text-white/50">
-                Four years studying Data Science at
-                <span class="text-white/80">City University of Hong Kong</span>,
-                with a winter exchange semester at
-                <span class="text-white/80">McGill University in Montréal</span
-                >.
-
-                <br /><br />
-
-                Made the
-                <span class="font-medium text-white/90"
-                  >Dean's List every semester</span
-                >, graduated with a
-                <span class="font-medium text-white/90">3.95 CGPA</span>, and
-                received a full tuition scholarship alongside several academic
-                scholarships. Not a bad four years!
-
-                <br /><br />
-
-                My final-year project was probably the most relevant to where I
-                am today: a
-                <span class="font-medium text-white/90">
-                  multi-agent LLM framework for financial trading</span
-                >. I explored how multiple AI agents could work together to
-                analyse financial markets and make trading decisions. This was
-                back when experimenting with LLMs was still a pretty new thing
-                in my university projects.
-              </p>
-
-              <p class="mt-4 text-sm text-white/30">
-                City University of Hong Kong · BSc Data Science
-                <span class="mx-1">/</span>
-                McGill University · Winter Exchange
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- uHey Product Engineer -->
-        <div class="relative pl-6">
-          <div
-            class="absolute top-2 left-[3px] size-[9px] rounded-full border border-white/50 bg-neutral-950"
-          >
-          </div>
-
-          <div class="pl-6">
-            <div data-reveal>
-              <p class="mb-2 text-sm text-white/40">02 / first time shipping</p>
-
-              <h3 class="text-xl font-medium text-white md:text-2xl">
-                From two hours of planning to just ten minutes.
-              </h3>
-
-              <p class="mt-3 max-w-2xl leading-relaxed text-white/50">
-                My first engineering role was at uHey, where I developed a route
-                creation engine using Vue, Node.js, Mapbox, and MongoDB. It
-                brought single-route planning from
-                <span class="font-medium text-white/90"
-                  >around 2 hours to just 10 minutes</span
-                >. Quite a difference for something that used to take up so much
-                manual work.
-
-                <br /><br />
-
-                I also worked on production REST APIs using FastAPI and Node.js,
-                deployed services on AWS with CI/CD pipelines, and automated
-                certificate generation using Python, FastAPI, and AWS Lambda for
-                thousands of users.
-
-                <br /><br />
-
-                I wasn't just writing code either. I took on
-                <span class="font-medium text-white/90"
-                  >both Product Owner and Engineer responsibilities</span
-                >, getting involved in UI/UX, core algorithms, and
-                documentation. That experience gave me an early taste of what it
-                means to own a product from idea to production.
-              </p>
-
-              <p class="mt-4 text-sm text-white/30">
-                uHey Limited · Product Engineer Intern
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- RGA -->
-        <div class="relative pl-6">
-          <div
-            class="absolute top-2 left-[3px] size-[9px] rounded-full border border-white/50 bg-neutral-950"
-          >
-          </div>
-
-          <div class="pl-6">
-            <div data-reveal>
-              <p class="mb-2 text-sm text-white/40">
-                03 / data beyond the classroom
-              </p>
-
-              <h3 class="text-xl font-medium text-white md:text-2xl">
-                Python, millions of records, and a lot less manual work.
-              </h3>
-
-              <p class="mt-3 max-w-2xl leading-relaxed text-white/50">
-                At Reinsurance Group of America, I brought my data science
-                background into Internal Audit. I used Python, Pandas, and NumPy
-                to analyse
-                <span class="font-medium text-white/90"
-                  >millions of policyholder records</span
-                >
-                from multiple sources, streamline Excel workflows, and visualise audit
-                findings.
-
-                <br /><br />
-
-                The improvements
-                <span class="font-medium text-white/90"
-                  >cut review time by 50%</span
-                >. I also became the first intern to work across Internal Audit
-                and Valuations, using Python and SQL to improve valuation
-                workflows.
-
-                <br /><br />
-
-                It was a good introduction to applying data science outside the
-                classroom, especially in an industry where accuracy and
-                reliability really matter.
-              </p>
-
-              <p class="mt-4 text-sm text-white/30">
-                Reinsurance Group of America · Internal Audit Intern
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Assembly Global -->
-        <div class="relative pl-6">
-          <div
-            class="absolute top-2 left-[3px] size-[9px] rounded-full border border-white/50 bg-neutral-950"
-          >
-          </div>
-
-          <div class="pl-6">
-            <div data-reveal>
-              <p class="mb-2 text-sm text-white/40">
-                04 / making sense of data
-              </p>
-
-              <h3 class="text-xl font-medium text-white md:text-2xl">
-                Connecting data from three enterprise clients.
-              </h3>
-
-              <p class="mt-3 max-w-2xl leading-relaxed text-white/50">
-                At Assembly Global, I worked on reporting pipelines for
-                <span class="font-medium text-white/90"
-                  >three enterprise clients</span
-                >, bringing together data from GA4, Meta Ads, DV360, and CM360
-                using SQL, Python, and ETL tools.
-
-                <br /><br />
-
-                I also designed and deployed client-facing dashboards using
-                Power BI, Tableau, and Looker Studio. On the QA side, I built
-                Python-based validation to catch API and data synchronisation
-                issues earlier,
-                <span class="font-medium text-white/90"
-                  >reducing QA time by 30%</span
-                >.
-
-                <br /><br />
-
-                A short stint, but a valuable one. It gave me a closer look at
-                how data moves through real client environments and how
-                reporting can turn that data into something people can act on.
-              </p>
-
-              <p class="mt-4 text-sm text-white/30">
-                Assembly Global · Data Intern
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- uHey Product Manager -->
-        <div class="relative pl-6">
-          <div
-            class="absolute top-2 left-[3px] size-[9px] rounded-full border border-white/50 bg-neutral-950"
-          >
-          </div>
-
-          <div class="pl-6">
-            <div data-reveal>
-              <p class="mb-2 text-sm text-white/40">05 / a bigger role</p>
-
-              <h3 class="text-xl font-medium text-white md:text-2xl">
-                Moving from building features to leading engineering.
-              </h3>
-
-              <p class="mt-3 max-w-2xl leading-relaxed text-white/50">
-                I returned to uHey as Product Manager & Engineer, this time
-                taking on a much bigger role.
-                <span class="font-medium text-white/90"
-                  >I led the technical work across the company</span
-                >, designing and building the data pipeline infrastructure
-                behind company-wide analytics, including ETL/ELT workflows, data
-                warehouses, BI integrations, and cataloguing layers.
-
-                <br /><br />
-
-                I also led a
-                <span class="font-medium text-white/90"
-                  >team of three developers in Vietnam & three interns in Hong
-                  Kong</span
-                >, handling daily stand-ups, sprint planning, and quarterly
-                roadmaps. Part of managing delivery, I worked on improving our
-                development workflows and project tracking through GitHub, which
-                were somewhat non-existent before.
-
-                <br /><br />
-
-                I still stayed hands-on with the engineering too, owning feature
-                development and QA, and developing production services for
-                Runner Live Tracking and AWS Lambda with token-based
-                authentication. It was a big learning curve — figuring out how
-                to keep engineering, people, and product moving in the same
-                direction while still enjoying the technical side of things.
-              </p>
-
-              <p class="mt-4 text-sm text-white/30">
-                uHey Limited · Product Manager & Engineer
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- AI Engineering -->
-        <div class="relative pl-6">
-          <div
-            class="absolute top-2 left-[3px] size-[9px] rounded-full border border-white bg-white shadow-[0_0_12px_rgba(255,255,255,0.4)]"
-          >
-          </div>
-
-          <div class="pl-6">
-            <div data-reveal>
-              <p class="mb-2 text-sm text-white/40">06 / where I am now</p>
-
-              <h3 class="text-xl font-medium text-white md:text-2xl">
-                Engineering the systems around the model.
-                <span
-                  class="ml-2 inline-flex items-center gap-1.5 align-middle text-xs font-normal text-emerald-400"
-                >
-                  <span
-                    class="size-1.5 animate-pulse rounded-full bg-emerald-400"
-                  ></span>
-                  Current
-                </span>
-              </h3>
-
-              <p class="mt-3 max-w-2xl leading-relaxed text-white/50">
-                I'm now working as an
-                <span class="font-medium text-white/90"
-                  >AI Engineer at Nebula Group Limited</span
-                >, building AI-powered workflows for edtech products while also
-                contributing to backend engineering.
-
-                <br /><br />
-
-                On the AI side, I work with
-                <span class="font-medium text-white/90"
-                  >LLM and decision APIs</span
-                >, using FastAPI, Pydantic, and Pydantic AI to build structured
-                workflows and integrate them into real applications. On the
-                backend side, I'm helping migrate and rebuild an outdated login
-                system, with Kubernetes as part of the deployment stack.
-
-                <br /><br />
-
-                For me, the interesting part isn't simply calling a model. It's
-                engineering everything around it—the validation, integrations,
-                backend services, and infrastructure needed to make AI
-                <span class="font-medium text-white/90"
-                  >useful and dependable in production</span
-                >. That's where my experience across software, data, and product
-                comes together.
-
-                <br /><br />
-
-                I still love my time leading engineering, and this isn't a step
-                away from that. It's a deliberate choice to give myself more
-                room to grow as an engineer first—staying hands-on, tackling
-                difficult technical problems, and deepening my understanding of
-                the systems I build.
-
-                <br /><br />
-
-                I want to be the kind of leader who
-                <span class="font-medium text-white/90">
-                  understands the team's work firsthand
-                </span>: the technical trade-offs, the challenging problems, and
-                the support people need to do their best work. For me, technical
-                depth and good engineering leadership should strengthen each
-                other.
-              </p>
-
-              <p class="mt-4 text-sm text-white/30">
-                Nebula Group Limited · AI Engineer
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</Layout>
-
-<script>
-  document.querySelectorAll<HTMLElement>('[data-highfive]').forEach((el) => {
-    el.addEventListener('click', () => {
-      el.classList.remove('is-highfive')
-      void el.offsetWidth // force reflow so rapid clicks retrigger
-      el.classList.add('is-highfive')
-    })
-    el.addEventListener('animationend', (e) => {
-      if ((e as AnimationEvent).animationName === 'highfive') {
-        el.classList.remove('is-highfive')
-      }
-    })
-  })
-</script>
-
-<script>
-  import gsap from 'gsap'
-  import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
-  gsap.registerPlugin(ScrollTrigger)
-
-  const initAnimations = () => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
-    // Drop triggers left over from a previous page (view transitions);
-    // keep any bound to elements still in the DOM so re-runs are idempotent
-    ScrollTrigger.getAll().forEach((trigger) => {
-      if (!(trigger.trigger as Element | undefined)?.isConnected) trigger.kill()
-    })
-
-    const heroEls = gsap.utils.toArray<HTMLElement>(
-      '[data-hero]:not([data-motion-init])',
-    )
-    if (heroEls.length > 0) {
-      heroEls.forEach((el) => (el.dataset.motionInit = 'true'))
-      gsap.from(heroEls, {
-        opacity: 0,
-        y: 8,
-        duration: 0.7,
-        stagger: 0.25,
-        ease: 'power2.out',
-      })
-    }
-
-    gsap.utils
-      .toArray<HTMLElement>('[data-reveal]:not([data-motion-init])')
-      .forEach((el) => {
-        el.dataset.motionInit = 'true'
-        const scrollTrigger = {
-          trigger: el,
-          start: 'top 85%',
-          once: true,
-        }
-        gsap.from(el.children, {
-          opacity: 0,
-          y: 8,
-          duration: 0.5,
-          stagger: 0.08,
-          ease: 'power2.out',
-          scrollTrigger,
-        })
-        const headings = el.querySelectorAll('h2, h3')
-        if (headings.length > 0) {
-          gsap.from(headings, {
-            filter: 'blur(4px)',
-            duration: 0.5,
-            ease: 'power2.out',
-            clearProps: 'filter',
-            scrollTrigger,
-          })
-        }
-      })
+        Coming <span class="font-serif italic">Soon</span>
+      </h1>
+      <p class="coming-soon-item mt-6 text-base text-white/50">
+        Something new is on the way. Check back soon.
+      </p>
+    </main>
+  </body>
+</html>
+
+<style>
+  .coming-soon-item {
+    opacity: 0;
+    animation: fade-in 0.7s ease-out forwards;
   }
 
-  initAnimations()
-  document.addEventListener('astro:page-load', initAnimations)
-</script>
+  .coming-soon-item:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+
+  .coming-soon-item:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .coming-soon-item {
+      opacity: 1;
+      animation: none;
+    }
+  }
+</style>
