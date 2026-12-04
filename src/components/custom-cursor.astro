@@ -96,27 +96,15 @@
       img.setAttribute('src', src)
     }
 
-    let mx = innerWidth / 2, my = innerHeight / 2
-    let x = mx, y = my
     let placed = false
-    const ease = 0.22
 
     window.addEventListener('pointermove', (e) => {
-      mx = e.clientX
-      my = e.clientY
+      el.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`
       if (!placed) {
-        x = mx; y = my; placed = true
+        placed = true
         el.classList.add('is-ready')
       }
     }, { passive: true })
-
-    const loop = () => {
-      x += (mx - x) * ease
-      y += (my - y) * ease
-      el.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`
-      requestAnimationFrame(loop)
-    }
-    requestAnimationFrame(loop)
 
     const HOVER = 'a, button, [role="button"], [data-highfive], summary'
     const HAND = '[data-highfive]'
